@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HealthTrack — Patient Symptom Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header>
+    <h1>HealthTrack</h1>
+    <span class="subtitle">Patient Symptom Tracker</span>
+  </header>
+
+  <main>
+    <!-- Patient selector -->
+    <section class="card patient-selector">
+      <label for="patientId">Patient ID</label>
+      <input type="text" id="patientId" value="P1" />
+      <button id="loadBtn">Load Logs</button>
+    </section>
+
+    <!-- Symptom form -->
+    <section class="card form-card">
+      <h2>Log a Symptom</h2>
+      <form id="symptomForm">
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" placeholder="e.g. Headache, fever, cough" required></textarea>
+        </div>
+        <div class="field">
+          <label for="severity">Severity <span id="severityValue">5</span> / 10</label>
+          <input type="range" id="severity" min="1" max="10" value="5" />
+        </div>
+        <div class="field">
+          <label for="timestamp">Date &amp; Time (optional)</label>
+          <input type="datetime-local" id="timestamp" />
+        </div>
+        <button type="submit" id="submitBtn">Log Symptom</button>
+      </form>
+    </section>
+
+    <!-- Alerts -->
+    <div id="alertBanner" class="alert hidden"></div>
+
+    <!-- Symptom table -->
+    <section class="card table-card">
+      <h2>Symptom Logs</h2>
+      <table id="symptomTable">
+        <thead>
+          <tr><th>Timestamp</th><th>Description</th><th>Severity</th></tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+      <p id="emptyState" class="empty hidden">No symptoms logged yet.</p>
+    </section>
+
+    <!-- Chart -->
+    <section class="card chart-card">
+      <h2>30-Day Average Severity Trend</h2>
+      <div class="chart-wrapper">
+        <canvas id="trendChart"></canvas>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
